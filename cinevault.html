@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Movie Hub – Hollywood & Kollywood in HD, 4K, 8K</title>
+<meta name="claude:search" content="Movie Hub is a movie streaming and download storefront for Hollywood and Kollywood films. Browse a catalog sorted from low to high price, with HD, 4K, 8K and Dolby Vision badges, free movies, and a ₹199 or $10 monthly subscription. Dark cinematic look, similar to Netflix or Prime Video.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#0d0d12;--card:#17171f;--tx:#f2f2f5;--mut:#9a9aac;--acc:#e50914;--gold:#f5c542;--bd:#2a2a36;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f6f6f9;--card:#fff;--tx:#14141a;--mut:#62627a;--bd:#dcdce6}}
+:root[data-theme="light"]{--bg:#f6f6f9;--card:#fff;--tx:#14141a;--mut:#62627a;--bd:#dcdce6}
+:root[data-theme="dark"]{--bg:#0d0d12;--card:#17171f;--tx:#f2f2f5;--mut:#9a9aac;--bd:#2a2a36}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 0;gap:10px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:1.4rem;letter-spacing:.5px}.logo b{color:var(--acc)}
+nav{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+nav a{color:var(--mut);text-decoration:none;font-size:.95rem}
+.cur{display:inline-flex;border:1px solid var(--bd);border-radius:20px;overflow:hidden}
+.cur button{background:none;border:0;color:var(--tx);padding:6px 12px;cursor:pointer;font-size:.85rem}
+.cur button.on{background:var(--acc);color:#fff}
+.hero{padding:48px 0 36px;text-align:center}
+.hero h1{font-size:clamp(2rem,6vw,3.4rem);margin:0 0 10px;line-height:1.1}
+.hero p{color:var(--mut);max-width:620px;margin:0 auto 22px}
+.btn{display:inline-block;background:var(--acc);color:#fff;border:0;border-radius:8px;padding:12px 22px;font-weight:700;cursor:pointer;text-decoration:none;font-size:1rem}
+.btn.ghost{background:none;border:1px solid var(--bd);color:var(--tx)}
+.badges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.b{font-size:.72rem;font-weight:700;padding:3px 8px;border-radius:5px;border:1px solid var(--bd);color:var(--mut)}
+.b.k8{border-color:var(--gold);color:var(--gold)}.b.dv{border-color:#8a7bff;color:#8a7bff}.b.free{background:#1e9e5a;border-color:#1e9e5a;color:#fff}
+h2{font-size:1.6rem;margin:36px 0 14px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.bar select,.bar input{background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:9px 12px;font-size:.95rem}
+.bar input{flex:1;min-width:140px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
+.m{background:var(--card);border:1px solid var(--bd);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.poster{height:250px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:12px;color:#fff}
+.poster::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 70% 25%,#ffffff55,transparent 55%),repeating-linear-gradient(115deg,#ffffff0d 0 2px,transparent 2px 14px)}
+.poster::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,#0007 5%,transparent 55%)}
+.poster>*{position:relative;z-index:1}
+.pl{position:absolute!important;top:-6px;right:8px;font-size:7rem;font-weight:900;line-height:1;opacity:.22}
+.pt{font-size:.7rem;letter-spacing:2px;text-transform:uppercase;opacity:.85}
+.pn{font-size:1.3rem;font-weight:900;line-height:1.1;text-transform:uppercase;letter-spacing:1px;text-shadow:0 2px 8px #000}
+.pq{margin-top:6px;font-size:.65rem;font-weight:700;letter-spacing:1px;color:var(--gold)}
+.mb{padding:12px;display:flex;flex-direction:column;gap:8px;flex:1}
+.meta{color:var(--mut);font-size:.82rem}
+.tags{display:flex;gap:5px;flex-wrap:wrap}
+.price{font-weight:800;font-size:1.15rem;margin-top:auto}
+.m .btn{padding:9px;font-size:.9rem;text-align:center}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.plan{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:22px}
+.plan.hot{border:2px solid var(--acc)}
+.plan .p{font-size:2.2rem;font-weight:800;margin:6px 0}.plan .p small{font-size:.9rem;color:var(--mut);font-weight:400}
+.plan ul{padding-left:18px;color:var(--mut);margin:12px 0 18px}
+.plan li{margin:5px 0}
+details{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:12px 16px;margin-bottom:8px}
+summary{cursor:pointer;font-weight:600}
+footer{color:var(--mut);font-size:.82rem;text-align:center;padding:36px 0 24px}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:10px 18px;border-radius:24px;font-size:.9rem;opacity:0;transition:.3s;pointer-events:none;max-width:90%;text-align:center}
+#toast.show{opacity:1}
+.lock{display:flex;align-items:center;justify-content:center;height:150px;background:linear-gradient(160deg,#f97316,#db2777);color:#fff;font-weight:700;text-align:center;padding:10px}
+#admin{background:var(--card);border:1px dashed var(--acc);border-radius:12px;padding:16px;margin-bottom:16px}
+#admin input[type=text]{background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:9px 12px;margin:4px 6px 4px 0;font-size:.95rem}
+#admin .meta{margin:6px 0}
+#admin select,#admin input[type=number]{background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:9px 12px;margin:4px 6px 4px 0;font-size:.95rem;max-width:150px}
+.del{background:none;border:0;color:var(--acc);cursor:pointer;font-size:.8rem;padding:0;text-align:left}
+.back{background:#e50914;color:#fff;border:0;border-radius:8px;padding:8px 14px;font-weight:700;font-size:.95rem;cursor:pointer}
+.back:hover{background:#c40812}
+html:root:root:root{--bg:#000;--card:#14141c;--tx:#f2f2f5;--mut:#a3a3b5;--bd:#2b2b38;color-scheme:dark}
+body{background:#000}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div style="display:flex;align-items:center;gap:12px"><button class="back" id="back" aria-label="Go back">← Back</button><div class="logo">MOVIE<b>HUB</b></div></div>
+  <nav><a href="#catalog">Movies</a><a href="#plans">Plans</a><a href="#faq">FAQ</a>
+  <div class="cur"><button id="inr" class="on">₹ INR</button><button id="usd">$ USD</button></div></nav>
+</header>
+
+<section class="hero">
+  <h1>Hollywood &amp; Kollywood.<br>HD to 8K. Your price.</h1>
+  <p>Download or stream the latest films in HD, 4K and 8K with Dolby Vision. Pay per movie from just a few rupees, watch selected titles free, or go unlimited for ₹199 a month.</p>
+  <a class="btn" href="#plans">Start for ₹199 / $10</a> <a class="btn ghost" href="#catalog">Browse movies</a>
+  <div class="badges"><span class="b">HD 1080p</span><span class="b">4K UHD</span><span class="b k8">8K</span><span class="b dv">DOLBY VISION</span><span class="b free">FREE MOVIES</span></div>
+</section>
+
+<section id="catalog">
+  <h2>Catalog</h2>
+  <div class="bar">
+    <input id="q" placeholder="Search movies…">
+    <select id="ind"><option value="">All industries</option><option>Hollywood</option><option>Kollywood</option></select>
+    <select id="qual"><option value="">All qualities</option><option value="HD">HD</option><option value="4K">4K</option><option value="8K">8K</option><option value="dv">Dolby Vision</option><option value="free">Free only</option></select>
+    <select id="sort"><option value="lh">Price: low to high</option><option value="hl">Price: high to low</option></select>
+  </div>
+  <div id="player"></div><div class="grid" id="grid"></div>
+</section>
+
+<section id="shorts">
+  <h2>Tamil Short Films <span class="b free">FREE FOR MEMBERS</span></h2>
+  <p class="meta" id="smsg">Subscribe for ₹199 / $10 a month to watch every Tamil short film free.</p>
+  <div id="admin" hidden>
+    <strong>Owner upload</strong> <span class="meta">(only you can see this)</span><br>
+    <input type="text" id="ut" placeholder="Film title"><input type="text" id="ud" placeholder="Short description"><br>
+    <select id="utype" style="max-width:none"><option value="short">Tamil short film (free for members)</option><option value="movie">Movie (main catalog)</option></select><br>
+    <span id="mx" hidden><select id="uind"><option>Hollywood</option><option>Kollywood</option></select><input type="number" id="uy" placeholder="Year" value="2026"><select id="uq"><option>HD</option><option>4K</option><option>8K</option></select><input type="number" id="upi" placeholder="₹ price (0=free)" min="0"><input type="number" id="upu" placeholder="$ price (0=free)" min="0" step="0.1"><label class="meta"><input type="checkbox" id="udv"> Dolby Vision</label><br></span>
+    <input type="file" id="uf" accept="video/*"> <button class="btn" id="ub" style="padding:8px 16px">Upload</button>
+    <div class="meta" id="us"></div>
+  </div>
+  <div class="grid" id="sgrid"></div>
+</section>
+
+<section id="community">
+  <h2>Community Uploads <span class="b free">FREE TO UPLOAD &amp; WATCH</span></h2>
+  <p class="meta">Share your own short film or original movie. Uploading and watching are free.</p>
+  <div id="cform" hidden style="background:var(--card);border:1px dashed var(--acc);border-radius:12px;padding:16px;margin-bottom:16px">
+    <strong>Upload your film</strong><br>
+    <select id="ck" style="background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:9px 12px;margin:4px 6px 4px 0"><option>Short film</option><option>Own movie</option></select>
+    <input type="text" id="ct" placeholder="Title" style="background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:9px 12px;margin:4px 6px 4px 0">
+    <input type="text" id="cd" placeholder="Short description" style="background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:9px 12px;margin:4px 6px 4px 0"><br>
+    <label class="meta" style="display:block"><input type="checkbox" id="c18"> I confirm I am 18 or older and I own the rights to this film.</label>
+    <label class="meta" style="display:block"><input type="checkbox" id="cadult"> This film has mature / sensitive (18+) content.</label>
+    <input type="file" id="cf" accept="video/*"> <button class="btn" id="cb" style="padding:8px 16px">Upload free</button>
+    <div class="meta" id="cs">Only users aged 18+ may upload. Illegal, explicit or abusive content is banned and will be deleted. Max 32 MiB per file.</div>
+  </div>
+  <p class="meta" id="cnote">Sign in with an account that has Contributor access to upload your own film.</p>
+  <div class="grid" id="cgrid"></div>
+</section>
+
+<section id="plans">
+  <h2>Plans</h2>
+  <div class="plans">
+    <div class="plan"><h3>Free</h3><div class="p">Free</div>
+      <ul><li>Selected movies free to watch</li><li>HD streaming with light ads</li><li>Pay per download</li></ul>
+      <a class="btn ghost" href="#catalog">Watch free movies</a></div>
+    <div class="plan hot"><h3>Premium</h3><div class="p"><span id="pp">₹199</span> <small>/ month</small></div>
+      <ul><li>Unlimited HD and 4K streaming</li><li>8K and Dolby Vision titles included</li><li>No ads, cancel anytime</li><li>50% off all paid downloads</li><li>All Tamil short films free</li></ul>
+      <button class="btn" id="sub">Subscribe now</button></div>
+  </div>
+</section>
+
+<section id="faq">
+  <h2>FAQ</h2>
+  <details><summary>What do I need for 8K and Dolby Vision?</summary><p>An 8K-capable display and a Dolby Vision-compatible TV or device. Other screens automatically get the best quality they support.</p></details>
+  <details><summary>How is pricing decided?</summary><p>Each movie is priced by quality: HD is the lowest, then 4K, then 8K with Dolby Vision. Use the sort control to see low to high or the reverse.</p></details>
+  <details><summary>Which currencies are supported?</summary><p>Indian Rupees (₹199 per month) and US Dollars ($10 per month). Switch using the toggle at the top.</p></details>
+</section>
+<footer>© 2026 Movie Hub. Demo storefront: connect real payments and licensed content before launch.</footer>
+</div>
+<div id="toast"></div>
+
+<script>
+var PC=[["#e11d48","#f97316"],["#7c3aed","#ec4899"],["#0891b2","#22c55e"],["#2563eb","#06b6d4"],["#ca8a04","#ef4444"],["#db2777","#8b5cf6"],["#059669","#14b8a6"],["#ea580c","#facc15"],["#4f46e5","#0ea5e9"],["#be185d","#f59e0b"]];
+var movies=[
+{t:"Skyline Protocol",i:"Hollywood",y:2026,q:"8K",dv:1,p:[399,5],c:["#1c3a8a","#0b1020"]},
+{t:"Neon Harbor",i:"Hollywood",y:2025,q:"4K",dv:1,p:[249,3],c:["#7a1fa2","#14081f"]},
+{t:"The Last Orbit",i:"Hollywood",y:2024,q:"HD",dv:0,p:[49,0.6],c:["#245a5a","#0a1a1a"]},
+{t:"Iron Valley",i:"Hollywood",y:2022,q:"HD",dv:0,p:[0,0],c:["#6b4a1f","#1a1208"]},
+{t:"Chennai Chronicles",i:"Kollywood",y:2026,q:"8K",dv:1,p:[349,4.5],c:["#b3261e","#220707"]},
+{t:"Madurai Mass",i:"Kollywood",y:2025,q:"4K",dv:1,p:[199,2.5],c:["#c26a00","#241200"]},
+{t:"Kaveri Nights",i:"Kollywood",y:2024,q:"HD",dv:0,p:[29,0.4],c:["#1f6b4a","#08200f"]},
+{t:"Thunder Street",i:"Kollywood",y:2021,q:"HD",dv:0,p:[0,0],c:["#3a3a8a","#0c0c22"]},
+{t:"Midnight Express 9",i:"Hollywood",y:2025,q:"4K",dv:0,p:[149,1.8],c:["#8a1f3a","#1c0710"]},
+{t:"Marina Beat",i:"Kollywood",y:2023,q:"4K",dv:0,p:[129,1.6],c:["#0e7490","#06202a"]}
+];
+var cur="inr",$=function(s){return document.querySelector(s)};
+function price(m){var v=m.p[cur=="inr"?0:1];if(!v)return"FREE";return cur=="inr"?"₹"+v:"$"+v}
+function render(){
+ var q=$("#q").value.toLowerCase(),ind=$("#ind").value,ql=$("#qual").value,s=$("#sort").value;
+ var l=movies.filter(function(m){
+  if(q&&m.t.toLowerCase().indexOf(q)<0)return false;
+  if(ind&&m.i!=ind)return false;
+  if(ql=="dv")return m.dv;if(ql=="free")return m.p[0]==0;if(ql&&m.q!=ql)return false;return true});
+ l.sort(function(a,b){return s=="lh"?a.p[0]-b.p[0]:b.p[0]-a.p[0]});
+ $("#grid").innerHTML=l.length?l.map(function(m){var idx=movies.indexOf(m);
+  return '<div class="m"><div class="poster" style="background:linear-gradient(160deg,'+PC[idx%PC.length][0]+','+PC[idx%PC.length][1]+')"><span class="pl">'+m.t.charAt(0)+'</span><span class="pt">'+m.i+' · '+m.y+'</span><span class="pn">'+m.t+'</span><span class="pq">'+m.q+(m.dv?' · DOLBY VISION':'')+'</span></div><div class="mb"><div class="meta">'+m.i+' · '+m.y+'</div><div class="tags"><span class="b'+(m.q=="8K"?' k8':'')+'">'+m.q+'</span>'+(m.dv?'<span class="b dv">DOLBY VISION</span>':'')+(m.p[0]==0?'<span class="b free">FREE</span>':'')+'</div><div class="price">'+price(m)+'</div><button class="btn" onclick="act('+idx+')">'+(m.p[0]==0?'Watch free':'Download')+'</button>'+(m.asset&&isOwner?'<button class="del" onclick="delMovie('+idx+')">Delete movie</button>':'')+'</div></div>'}).join(""):'<p class="meta">No movies match.</p>';
+ $("#pp").textContent=cur=="inr"?"₹199":"$10";
+}
+function toast(t){var e=$("#toast");e.textContent=t;e.className="show";setTimeout(function(){e.className=""},2600)}
+function act(i){var m=movies[i];toast(m.p[0]==0?"Playing “"+m.t+"” free…":"Added “"+m.t+"” ("+m.q+") for "+price(m)+" to checkout")}
+$("#sub").onclick=function(){toast("Premium selected: "+(cur=="inr"?"₹199":"$10")+" per month")};
+["q","ind","qual","sort"].forEach(function(id){$("#"+id).addEventListener("input",render)});
+$("#inr").onclick=function(){cur="inr";$("#inr").className="on";$("#usd").className="";render()};
+$("#usd").onclick=function(){cur="usd";$("#usd").className="on";$("#inr").className="";render()};
+render();
+var sub=false,isOwner=false,db=null,assets=null,shorts=[];
+try{sub=localStorage.getItem("cv_sub")=="1"}catch(e){}
+function mk(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function renderShorts(){
+ var g=$("#sgrid");g.textContent="";
+ $("#smsg").textContent=(sub||isOwner)?"You have member access: all Tamil short films are free.":"Subscribe for ₹199 / $10 a month to watch every Tamil short film free.";
+ if(!shorts.length){g.appendChild(mk("p","meta","No short films uploaded yet."));return}
+ shorts.forEach(function(s){
+  var c=mk("div","m");var pi=shorts.indexOf(s),pc=PC[(pi+3)%PC.length],pp=mk("div","poster");pp.style.background="linear-gradient(160deg,"+pc[0]+","+pc[1]+")";pp.style.height="170px";pp.appendChild(mk("span","pl",(s.title||"T").charAt(0)));pp.appendChild(mk("span","pt","Tamil short film"));pp.appendChild(mk("span","pn",s.title||"Untitled"));c.appendChild(pp);
+  if(sub||isOwner){var v=document.createElement("video");v.controls=true;v.preload="metadata";v.src="/_blob/"+s.assetId;v.style.cssText="width:100%;height:150px;background:#000";c.appendChild(v)}
+  else c.appendChild(mk("div","lock","🔒 Members only"));
+  var b=mk("div","mb");
+  b.appendChild(mk("strong","",s.title||"Untitled"));
+  b.appendChild(mk("div","meta",s.desc||""));
+  var t=mk("div","tags");t.appendChild(mk("span","b","Tamil"));t.appendChild(mk("span","b free","FREE FOR MEMBERS"));b.appendChild(t);
+  if(!(sub||isOwner)){var sb=mk("button","btn","Subscribe to watch");sb.onclick=function(){$("#sub").click()};b.appendChild(sb)}
+  if(isOwner&&db){var d=mk("button","del","Delete");d.onclick=function(){db.doc("shorts/"+s.id).delete().then(function(){toast("Deleted")}).catch(function(){toast("Delete failed")})};b.appendChild(d)}
+  c.appendChild(b);g.appendChild(c);
+ });
+}
+$("#sub").onclick=function(){sub=true;try{localStorage.setItem("cv_sub","1")}catch(e){}renderShorts();toast("Subscribed (demo): Tamil short films unlocked")};
+$("#ub").onclick=async function(){
+ var f=$("#uf").files[0],t=$("#ut").value.trim();
+ if(!f||!t){$("#us").textContent="Add a title and choose a video file.";return}
+ if(!assets||!db){$("#us").textContent="Upload is not available in this view.";return}
+ $("#us").textContent="Uploading…";
+ try{
+  var r=await assets.upload(f);
+  var isMv=$("#utype").value=="movie";
+  var doc=isMv?{title:t,desc:$("#ud").value.trim(),industry:$("#uind").value,year:+$("#uy").value||2026,quality:$("#uq").value,dv:$("#udv").checked,inr:+$("#upi").value||0,usd:+$("#upu").value||0,assetId:r.id,ts:Date.now()}:{title:t,desc:$("#ud").value.trim(),assetId:r.id,ts:Date.now()};
+  await db.doc((isMv?"movies/":"shorts/")+r.id).set(doc);
+  $("#us").textContent="Uploaded.";$("#ut").value="";$("#ud").value="";$("#uf").value="";
+ }catch(e){$("#us").textContent="Upload failed: "+((e&&e.message)||"error")}
+};
+renderShorts();
+(async function(){
+ if(!window.claude)return;
+ try{var u=await claude.use("user");isOwner=!!(u&&await u.isOwner())}catch(e){}
+ $("#admin").hidden=!isOwner;
+ try{assets=await claude.use("assets")}catch(e){}
+ try{db=await claude.use("db")}catch(e){}
+ if(db){db.collection("shorts").onSnapshot(function(snap){
+  shorts=snap.docs.map(function(d){var x=d.data();x.id=d.id;return x}).sort(function(a,b){return (b.ts||0)-(a.ts||0)});
+  renderShorts();
+ },function(){})}
+ renderShorts();
+})();
+var cm=[],myId=null,ca=null,cdb=null,ok18=false;
+try{ok18=localStorage.getItem("cv_18")=="1"}catch(e){}
+function renderCm(){
+ var g=$("#cgrid");g.textContent="";
+ if(!cm.length){g.appendChild(mk("p","meta","No community uploads yet. Be the first!"));return}
+ cm.forEach(function(s){
+  var c=mk("div","m"),v=document.createElement("video");
+  var adult=!!s.adult&&!ok18&&!(s.by&&s.by==myId)&&!isOwner;
+  if(adult)c.appendChild(mk("div","lock","🔞 18+ content"));
+  else{v.controls=true;v.preload="metadata";v.src="/_blob/"+s.assetId;v.style.cssText="width:100%;height:150px;background:#000";c.appendChild(v)}
+  var b=mk("div","mb");b.appendChild(mk("strong","",s.title||"Untitled"));b.appendChild(mk("div","meta",s.desc||""));
+  var t=mk("div","tags");t.appendChild(mk("span","b",s.kind||"Film"));if(s.adult)t.appendChild(mk("span","b","18+"));t.appendChild(mk("span","b free","FREE"));if(s.by&&s.by==myId)t.appendChild(mk("span","b","YOURS"));b.appendChild(t);
+  if(cdb&&((s.by&&s.by==myId)||isOwner)){var d=mk("button","del","Delete");d.onclick=async function(){
+   try{await cdb.doc("community/"+s.id).delete();toast("Deleted")}catch(e){toast("Delete failed");return}
+   try{if(ca)await ca.delete(s.assetId)}catch(e){}
+  };b.appendChild(d)}
+  if(adult){var ab=mk("button","btn","I am 18 or older");ab.onclick=function(){ok18=true;try{localStorage.setItem("cv_18","1")}catch(e){}renderCm()};b.appendChild(ab)}
+  if(isOwner&&cdb){var mb=mk("button","del",s.adult?"Remove 18+ flag":"Mark as 18+ / sensitive");mb.onclick=async function(){try{await cdb.doc("community/"+s.id).update({adult:!s.adult});toast("Updated")}catch(e){toast("Update failed")}};b.appendChild(mb)}
+  c.appendChild(b);g.appendChild(c);
+ });
+}
+$("#cb").onclick=async function(){
+ var f=$("#cf").files[0],t=$("#ct").value.trim(),m=$("#cs");
+ if(!f||!t){m.textContent="Add a title and choose a video file.";return}
+ if(!$("#c18").checked){m.textContent="You must confirm you are 18 or older to upload.";return}
+ if(!ca||!cdb){m.textContent="Upload is not available for your account.";return}
+ m.textContent="Uploading…";
+ try{
+  var r=await ca.upload(f);
+  await cdb.doc("community/"+r.id).set({title:t,desc:$("#cd").value.trim(),kind:$("#ck").value,adult:$("#cadult").checked,ageOk:true,assetId:r.id,by:myId,ts:Date.now()});
+  m.textContent="Uploaded! Your film is live.";$("#ct").value="";$("#cd").value="";$("#cf").value="";
+ }catch(e){m.textContent="Upload failed: "+((e&&e.message)||"error")}
+};
+renderCm();
+(async function(){
+ if(!window.claude)return;
+ try{var u=await claude.use("user");if(u)myId=await u.id()}catch(e){}
+ try{ca=await claude.use("assets")}catch(e){}
+ try{cdb=await claude.use("db")}catch(e){}
+ var ok=!!(ca&&cdb&&myId);$("#cform").hidden=!ok;$("#cnote").hidden=ok;
+ if(cdb){cdb.collection("community").onSnapshot(function(snap){
+  cm=snap.docs.map(function(d){var x=d.data();x.id=d.id;return x}).sort(function(a,b){return (b.ts||0)-(a.ts||0)});renderCm();
+ },function(){})}
+})();
+var baseMovies=movies.slice(),_act=act;
+$("#utype").onchange=function(){$("#mx").hidden=this.value!="movie"};
+act=function(i){
+ var m=movies[i];
+ if(m&&m.asset&&m.p[0]==0){
+  var p=$("#player");p.textContent="";
+  var v=document.createElement("video");v.controls=true;v.autoplay=true;v.src="/_blob/"+m.asset;
+  v.style.cssText="width:100%;max-height:420px;background:#000;border-radius:10px;margin-bottom:14px";
+  p.appendChild(mk("strong","","Now playing: "+m.t));p.appendChild(v);p.scrollIntoView({behavior:"smooth"});
+ }else _act(i);
+};
+async function delMovie(i){
+ var m=movies[i];if(!m||!db)return;
+ try{await db.doc("movies/"+m.id).delete();toast("Movie deleted")}catch(e){toast("Delete failed");return}
+ try{if(assets)await assets.delete(m.asset)}catch(e){}
+}
+(async function(){
+ if(!window.claude)return;
+ var d=null;try{d=await claude.use("db")}catch(e){}
+ if(!d)return;
+ d.collection("movies").onSnapshot(function(snap){
+  var up=snap.docs.map(function(x){var o=x.data();return {id:x.id,t:o.title||"Untitled",i:o.industry||"Hollywood",y:o.year||2026,q:o.quality||"HD",dv:o.dv?1:0,p:[+o.inr||0,+o.usd||0],c:["#0f766e","#111827"],asset:o.assetId}});
+  movies=baseMovies.concat(up);render();
+ },function(){});
+})();
+$("#back").onclick=function(){if(history.length>1)history.back();else window.scrollTo({top:0,behavior:"smooth"})};
+</script>
+</body>
+</html>
